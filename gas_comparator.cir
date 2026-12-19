@@ -1,0 +1,24 @@
+* Gas Sensor Wake-Up Comparator - Hysteresis Loop (Schmitt Trigger)
+* Supply: 3.3V | Transient Sweep of V_SENS: 0V -> 3.3V -> 0V
+
+* Supply Voltage (3.3V)
+V1 VDD 0 3.3
+
+* Reference Voltage Divider (V_REF = 1.65V)
+R3 VDD V_REF 10k
+R4 V_REF 0 10k
+
+* Simulated Sensor Voltage (Triangle wave: 0V to 3.3V and back in 2ms)
+V_sens_src V_SENS 0 PULSE(0 3.3 0 1m 1m 0 2m)
+
+* Hysteresis Network (R5 input + R6 positive feedback)
+R5 V_SENS IN_POS 10k
+R6 WAKE_UP IN_POS 100k
+
+* Ideal Rail-to-Rail Comparator (0V to 3.3V)
+B1 WAKE_UP 0 V=if(V(IN_POS)>V(V_REF), 3.3, 0)
+
+* Transient simulation (1 full up-and-down cycle = 2ms)
+.tran 2m
+
+.end
