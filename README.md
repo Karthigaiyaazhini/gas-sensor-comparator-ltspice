@@ -20,3 +20,8 @@ A transient triangle-wave sweep (`0 V → 3.3 V → 0 V` over `2 ms`) verifies t
 1. Open `gas_comparator.cir` in **LTspice**.
 2. Click **Run**.
 3. Plot `V(wake_up)` and change the horizontal axis quantity from `time` to `V(v_sens)` to view the hysteresis loop.
+
+## Simulation Waveform
+LTspice DC sweep of the gas sensor comparator (`gas_comparator.cir.txt`) showing `V(wake_up)` hysteresis switching behavior against `V(v_sens)`.
+
+![Gas Sensor Comparator LTspice Waveform](docs/gas_comparator_hysteresis.png)
